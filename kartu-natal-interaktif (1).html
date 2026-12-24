@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Surat Natal Untukmu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Parisienne&family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4a0712;--red:#7c0f1f;--cream:#f5ead6;--gold:#c9a45c;--pine:#1f4a33}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{height:100vh;height:100dvh;overflow:hidden;color:var(--cream);font:15px/1.7 Poppins,sans-serif;background:radial-gradient(ellipse at 50% 30%,var(--red),var(--wine) 70%,#2b030a)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.slide{position:absolute;inset:0;display:flex;overflow-y:auto;padding:24px 18px 90px;opacity:0;visibility:hidden;transform:scale(.96);transition:.6s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.wrap{margin:auto;width:100%;max-width:560px;text-align:center}
+h2{font:400 clamp(32px,8vw,48px)/1.2 Parisienne,cursive;margin-bottom:12px}
+button{font:600 14px Poppins,sans-serif;color:var(--cream);background:none;border:1px solid var(--gold);border-radius:30px;padding:9px 24px;margin:6px;cursor:pointer}
+button:hover{background:#c9a45c33}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.env{position:relative;width:min(300px,82vw);height:190px;margin:130px auto 28px;cursor:pointer}
+.env>*{position:absolute;left:0;top:0}
+.back{width:100%;height:100%;background:#5d0a17;border-radius:6px}
+.env .card{left:7%;width:86%;top:10px;height:170px;background:var(--cream);color:var(--wine);padding-top:45px;font-size:18px;border-radius:6px;z-index:1;box-shadow:0 4px 14px #0005}
+.env svg{width:100%;height:100%;z-index:2}
+.env .flap{width:100%;height:60%;background:#a51e32;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s ease-in-out,z-index 0s .25s;z-index:3}
+.env .seal{left:calc(50% - 27px);top:84px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4d990,#a77d2e);display:grid;place-items:center;font-size:26px;z-index:4;transition:.3s}
+.env.open .flap{transform:scaleY(-1);z-index:0}
+.env.open .seal{opacity:0;transform:scale(1.6);pointer-events:none}
+.env.open .card{animation:rise 1.6s .45s ease-in-out forwards}
+@keyframes rise{0%{transform:none;z-index:1}50%{transform:translateY(-182px);z-index:1}51%{z-index:5}100%{transform:translateY(-12px) scale(1.08);z-index:5}}
+.paper{font:400 15px/1.75 Poppins,sans-serif;background:var(--cream);color:var(--wine);text-align:left;padding:28px 24px;border-radius:4px;box-shadow:0 15px 40px #0007;min-height:250px;white-space:pre-line}
+.vinyl{width:min(260px,68vw);aspect-ratio:1;border-radius:50%;margin:10px auto 18px;background:repeating-radial-gradient(#111 0 3px,#282828 4px 5px);display:grid;place-items:center;animation:spin 3s linear infinite paused;cursor:pointer;box-shadow:0 12px 35px #0008}
+.vinyl span{width:38%;aspect-ratio:1;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:42px}
+.vinyl.play{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(330px,100%);margin:auto}
+.fc{aspect-ratio:3/4;perspective:800px;cursor:pointer}
+.fc>div{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.fc.flip>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;box-shadow:0 8px 20px #0006;font:400 13px Poppins,sans-serif}
+.cf{background:#a22d55;border:2px solid #ecdcc2;outline:5px solid #a22d55;outline-offset:-1px;color:#ecdcc2;font-size:44px}
+.cf small{font:13px Poppins,sans-serif}
+.cb{transform:rotateY(180deg);background:#ecdcc2;color:#a22d55;border:4px dotted #a22d55}
+.pic{width:78%;aspect-ratio:4/5;background:#f3b9c6 center/cover;border:3px solid #a22d55;display:grid;place-items:center;font-size:34px}
+#view{position:fixed;inset:0;z-index:8;background:#1c0207d9;display:flex;overflow:auto;padding:16px;perspective:1200px}
+#view[hidden]{display:none}
+.post{margin:auto;width:min(420px,100%);background:#a22d55;padding:16px;animation:flipin .8s}
+.post>div{background:radial-gradient(circle,#ecdcc2 11px,#0000 12px) -12px -12px/24px 24px,#ecdcc2;background-clip:padding-box;color:#a22d55;padding:22px 20px;text-align:center;border:3px dashed #a22d55;border-radius:16px;font:400 14px/1.7 Poppins,sans-serif}
+.post h3{font:400 30px/1.3 'Great Vibes',cursive;margin:6px 0 10px}
+.post .pic{width:130px;margin:12px auto}
+.post button{color:#a22d55;border-color:#a22d55;font:14px Poppins,sans-serif}
+@keyframes flipin{from{transform:rotateY(-180deg) scale(.5);opacity:0}}
+.gift{font-size:clamp(50px,15vw,76px);cursor:pointer;background:#0003;border-radius:14px;padding:8px 0;transition:.2s}
+.gift:hover{animation:shake .4s infinite}
+@keyframes shake{25%{rotate:-7deg}75%{rotate:7deg}}
+#msg{min-height:90px;margin-top:18px;font-size:16px}
+#game{position:relative;height:min(52vh,420px);border:1px solid var(--gold);border-radius:16px;overflow:hidden;touch-action:none;background:#0003}
+#game span{position:absolute;font-size:36px;line-height:1}
+#tree{position:relative;width:min(300px,80vw);height:370px;margin:auto;cursor:pointer}
+#tree svg{width:100%;height:100%}
+#tree i{position:absolute;font-style:normal;font-size:25px;translate:-50% -50%;animation:pop .4s}
+@keyframes pop{from{scale:0}}
+.stamp{position:relative;width:288px;height:312px;padding:12px;margin:14px auto;rotate:-2deg;filter:drop-shadow(0 14px 18px #0008)}
+.stamp i{position:absolute;inset:0;background:radial-gradient(circle,#ecdcc2 12px,#0000 12.5px) 0 0/24px 24px}
+.stamp i::after{content:'';position:absolute;inset:12px;background:#ecdcc2}
+.scratch{position:relative;height:100%;border:2px dashed #a22d55;border-radius:18px;overflow:hidden;color:#a22d55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px}
+.scratch b{font:400 30px 'Great Vibes',cursive}
+.scratch p{font-weight:600;font-size:16px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s}
+.scratch canvas.done{opacity:0;pointer-events:none}
+.won p{animation:beat .9s ease 3}
+@keyframes beat{50%{scale:1.1}}
+.fall{position:fixed;top:-40px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;z-index:6}
+nav button{margin:0;background:var(--wine);padding:6px 18px}
+.pop{position:fixed;font-size:26px;pointer-events:none;z-index:9;transition:1.2s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation-duration:8s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<section class="slide on"><div class="wrap">
+<h2>Ada surat spesial untukmu</h2>
+<div class="env" id="env" tabindex="0" role="button" aria-label="Buka amplop">
+<div class="back"></div><div class="card">Selamat Natal,<br><b data-k="untuk"></b> 🎄</div><svg viewBox="0 0 300 190" preserveAspectRatio="none" aria-hidden="true"><path fill="#8f1224" d="M0 0L150 105L300 0V190H0Z"/><path fill="none" stroke="#c9a45c" stroke-opacity=".6" d="M0 190L150 105L300 190M0 0L150 105L300 0"/></svg><div class="flap"></div><div class="seal">❄</div>
+</div>
+<p id="hint">Ketuk amplopnya</p>
+</div></section>
+
+<section class="slide"><div class="wrap"><h2>Isi hatiku</h2><div class="paper" id="letter"></div></div></section>
+
+<section class="slide"><div class="wrap">
+<h2>Putar lagu Natal kita</h2>
+<div class="vinyl" id="vinyl"><span>🎅</span></div>
+<button id="play">Putar lagu</button>
+</div></section>
+
+<section class="slide"><div class="wrap"><h2>Kenangan kita</h2><div class="cards" id="photos"></div><p style="margin-top:14px">Ketuk kartunya untuk membalik</p></div></section>
+
+<section class="slide"><div class="wrap"><h2>Pilih kadomu</h2><div class="grid" id="gifts"></div><p id="msg" aria-live="polite">Ada enam kado. Buka satu per satu ya.</p></div></section>
+
+<section class="slide"><div class="wrap">
+<h2>Tangkap kadonya</h2>
+<p>Geser keranjang, kumpulkan 10 kado, hindari arang 🪨. <b id="score"></b></p>
+<div id="game"><span id="basket" style="bottom:6px">🧺</span></div>
+<button id="start">Mulai main</button>
+</div></section>
+
+<section class="slide"><div class="wrap">
+<h2>Hias pohon Natal</h2>
+<div id="tree"><svg viewBox="0 0 300 370"><path fill="#1f4a33" d="M150 40L225 150H190L255 245H215L285 325H15L85 245H45L110 150H75Z"/><path fill="#5a3218" d="M130 325h40v40h-40z"/><text id="star" x="150" y="55" font-size="52" text-anchor="middle" fill="#776">★</text></svg></div>
+<p id="treemsg">Ketuk pohonnya untuk pasang 12 hiasan</p>
+</div></section>
+
+<section class="slide"><div class="wrap">
+<h2>Gosok untuk melihat</h2>
+<div class="stamp"><i></i><div class="scratch" id="box"><b>For you!</b><p data-k="rahasia"></p><span>🌹 🎄 🌹</span><canvas id="scr" width="260" height="288"></canvas></div></div>
+<p id="scrmsg">Gosok sampai bersih ya</p></div></section> 
+<!--  💘 -->
+
+<section class="slide"><div class="wrap">
+<h2>Satu pertanyaan lagi</h2>
+<p style="font-size:18px">Terus sama aku sampai Natal tahun depan dan seterusnya, ya?</p>
+<button id="yes">Mau banget</button><button id="no">Pikir-pikir dulu</button>
+<h2 id="end" style="margin-top:20px"></h2>
+</div></section>
+
+<div id="view" hidden></div>
+
+<nav><button id="prev" aria-label="Sebelumnya">‹</button><span id="num"></span><button id="next" aria-label="Berikutnya">›</button></nav>
+
+<script>
+// ===== GANTI BAGIAN INI SESUAI KEINGINANMU =====
+const C={
+ untuk:"My Love, yusaak",
+ surat:`merry christmas, my favorite human! 🎄🤍
+
+i hope this christmas brings you all the happiness that your heart deserves. sebenarnya aku bingung harus mulai dari mana, karena rasanya ada banyak sekali hal yang ingin aku sampaikan ke kamu. tapi kalau boleh jujur, aku senang banget bisa mengenal kamu. aku beruntung banget ketemu kamu di akhir tahun ini, mehehehe. dari sekian banyak hal yang terjadi sepanjang tahun, rasanya mengenal kamu menjadi salah satu bagian yang paling ingin aku simpan baik-baik.
+
+aku nggak tahu apakah kamu sadar atau nggak, tapi kehadiran kamu punya cara tersendiri untuk membuat hari-hari aku terasa lebih menyenangkan. bahkan obrolan sederhana, candaan receh, atau sekadar mengetahui kabar kamu saja sudah cukup bikin aku senang. mungkin bagi kamu itu hal kecil, tapi buat aku, hal-hal sederhana seperti itu justru punya arti yang besar. aku suka bagaimana kamu menjadi diri sendiri tanpa perlu melakukan sesuatu yang berlebihan untuk membuat aku merasa nyaman.
+
+di hari yang penuh kehangatan ini, aku berharap kamu selalu punya alasan untuk tersenyum. semoga semua doa yang diam-diam kamu simpan bisa satu per satu menjadi kenyataan. jangan terlalu sering menyalahkan diri sendiri, ya? kamu sudah melakukan banyak hal dan aku harap kamu bisa bangga sama diri kamu sendiri. kalau suatu saat kamu merasa lelah, istirahatlah sebentar. kamu nggak harus selalu terlihat kuat setiap waktu.
+
+aku nggak mau menjanjikan sesuatu yang terlalu muluk, tapi aku ingin kamu tahu kalau aku benar-benar menghargai kehadiran kamu. semoga setelah natal ini masih ada banyak hari yang bisa kita lewati bersama, banyak cerita yang bisa kita bagi, dan banyak kenangan yang nantinya bisa kita ingat sambil tersenyum. i'm so glad i met you. thank you for being one of my favorite parts of this year. merry christmas, sweetheart. i hope life will always be kind to you, and i hope i can be one of the reasons behind your smile. 🤍
+
+with love, ley.`,
+ lagu:"natal.mp3", // isi "lagu.mp3" untuk lagu sendiri; kosong = melodi Jingle Bells
+ foto:[ // isi src dengan nama file foto, contoh "foto1.jpg"
+  {src:"natal1.jpg",judul:"Chapter one",isi:"Since that day, even ordinary things have felt a little warmer. Thanks for coming into my life."},
+  {src:"natal2.jpg",judul:"A moment I'll always keep",isi:"Talking for hours until we forget about time. With you, even silence feels comfortable."},
+  {src:"natal3.jpg",judul:"Things about you",isi:"Your way of laughing and your way of caring, everything always manages to make me feel at ease."},
+  {src:"natal4.jpg",judul:"My quietest wish",isi:"I hope we still have many Christmases to come, with new stories to share."}],
+ kado:["💐 A bouquet of flowers, because you deserve to be celebrated.","🧣 A warm scarf, a substitute for my hugs when I'm far away.","🍫 A hot chocolate voucher for two.","💍 A promise: I will always choose you.","🎟️ A movie ticket voucher, the film is your choice.","💌 You are my best gift this year."],
+ rahasia:"I love you, today, this Christmas, and always ❤"
+};
+const $=s=>document.querySelector(s), slides=[...document.querySelectorAll('.slide')];
+document.querySelectorAll('[data-k]').forEach(e=>e.textContent=C[e.dataset.k]);
+
+function burst(e='❤'){for(let i=0;i<24;i++){const p=document.createElement('span');p.className='pop';p.textContent=e;p.style.left='50%';p.style.top='50%';document.body.append(p);setTimeout(()=>{p.style.transform=`translate(${(Math.random()-.5)*90}vw,${(Math.random()-.5)*80}vh) rotate(${Math.random()*360}deg)`;p.style.opacity=0},30);setTimeout(()=>p.remove(),1400)}}
+
+let at=0,typed=false;
+function go(n){
+ at=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>{s.classList.toggle('on',i===at);s.inert=i!==at});
+ $('#num').textContent=`${at+1} / ${slides.length}`;
+ if(at===1&&!typed){typed=true;let i=0;const c=[...C.surat],t=setInterval(()=>{$('#letter').textContent+=c[i++];if(i>=c.length)clearInterval(t)},35)}
+ if(at!==5)stopGame();
+}
+$('#prev').onclick=()=>go(at-1);$('#next').onclick=()=>go(at+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+let sx,sy;
+addEventListener('touchstart',e=>{sx=e.target.closest('#game,#scr,#view')?null:e.touches[0].clientX;sy=e.touches[0].clientY});
+addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-sy))go(at+(dx<0?1:-1))});
+
+// amplop
+const env=$('#env');
+env.onclick=()=>{if(env.classList.contains('open'))return go(1);env.classList.add('open');$('#hint').textContent='Ketuk sekali lagi untuk membaca suratnya';burst('❄')};
+document.querySelectorAll('#env').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter')b.click()});
+
+// musik
+let ac,timer,playing=false,step=0;
+const song=C.lagu?new Audio(C.lagu):null;if(song)song.loop=true;
+const notes="E E E- E E E- E G C D E--- F F F F F E E E E D D E D- G-".split(' '),hz={C:523,D:587,E:659,F:698,G:784};
+function tone(){const n=notes[step++%notes.length],d=.28*n.length,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz[n[0]];g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d);timer=setTimeout(tone,d*1000+30)}
+function music(){
+ playing=!playing;$('#vinyl').classList.toggle('play',playing);$('#play').textContent=playing?'Jeda lagu':'Putar lagu';
+ if(song)playing?song.play():song.pause();
+ else if(playing){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();tone()}else clearTimeout(timer);
+}
+$('#play').onclick=$('#vinyl').onclick=music;
+
+// foto & kado
+// kartu kenangan
+const view=$('#view');
+const pic=f=>`<div class="pic"${f.src?` style="background-image:url('${f.src}')"`:''}>${f.src?'':'📷'}</div>`;
+C.foto.forEach((f,i)=>{const d=document.createElement('div');d.className='fc';d.tabIndex=0;d.setAttribute('role','button');
+ d.innerHTML=`<div><div class="face cf">💘<small>Kartu ${i+1}</small></div><div class="face cb">${pic(f)}<b>${f.judul}</b></div></div>`;
+ const open=()=>{d.classList.add('flip');setTimeout(()=>{view.innerHTML=`<div class="post"><div>💘<h3>${f.judul}</h3><p>${f.isi}</p>${pic(f)}<p>To: ${C.untuk}<br>Christmas 2026</p><button>Tutup</button></div></div>`;view.hidden=false;view.querySelector('button').onclick=()=>view.hidden=true},850)};
+ d.onclick=open;d.onkeydown=e=>{if(e.key==='Enter')open()};$('#photos').append(d)});
+view.onclick=e=>{if(e.target===view)view.hidden=true};
+C.kado.forEach(k=>{const b=document.createElement('button');b.className='gift';b.textContent='🎁';b.setAttribute('aria-label','Buka kado');b.onclick=()=>{b.textContent=[...k][0];$('#msg').textContent=k;burst([...k][0])};$('#gifts').append(b)});
+
+// game
+const game=$('#game'),basket=$('#basket');let items=[],score=0,raf,frame=0,bx=.5;
+function move(x){const r=game.getBoundingClientRect();bx=Math.max(0,Math.min(1,(x-r.left)/r.width));place()}
+function place(){basket.style.left=bx*(game.clientWidth-40)+'px'}
+game.onpointermove=game.onpointerdown=e=>move(e.clientX);
+function stopGame(){cancelAnimationFrame(raf);raf=0;items.forEach(i=>i.el.remove());items=[];$('#start').hidden=false}
+function loop(){
+ if(++frame%45===0){const el=document.createElement('span'),bad=Math.random()<.25;el.textContent=bad?'🪨':'🎁';game.append(el);items.push({el,bad,x:Math.random()*(game.clientWidth-40),y:-40})}
+ items=items.filter(i=>{i.y+=2.5+score*.15;i.el.style.left=i.x+'px';i.el.style.top=i.y+'px';
+  const hit=i.y>game.clientHeight-75&&Math.abs(i.x-parseFloat(basket.style.left))<38;
+  if(hit){score=Math.max(0,score+(i.bad?-2:1));$('#score').textContent=score+'/10'}
+  if(hit||i.y>game.clientHeight){i.el.remove();return false}return true});
+ if(score>=10){stopGame();$('#score').textContent='Menang! Hadiahmu: satu pelukan erat 🤗';$('#start').textContent='Main lagi';burst('🎁');return}
+ raf=requestAnimationFrame(loop);
+}
+$('#start').onclick=()=>{stopGame();score=0;$('#score').textContent='0/10';$('#start').hidden=true;place();loop()};
+
+// pohon
+let orn=0;
+$('#tree').onclick=e=>{if(orn>=12)return;const r=$('#tree').getBoundingClientRect(),i=document.createElement('i');i.textContent=['🔴','🔔','🎀','🟡','🍬','❄️'][orn%6];i.style.left=(e.clientX-r.left)+'px';i.style.top=(e.clientY-r.top)+'px';$('#tree').append(i);
+ if(++orn===12){$('#star').setAttribute('fill','#ffd86b');$('#treemsg').textContent='Bintangnya menyala! Kamu juga seterang itu buatku.';burst('✨')}else $('#treemsg').textContent=`${12-orn} hiasan lagi`};
+
+// gosok
+const scr=$('#scr'),x=scr.getContext('2d',{willReadFrequently:true});let won=false,touched=false;
+function foil(){if(touched)return;x.globalCompositeOperation='source-over';
+ const g=x.createLinearGradient(0,0,260,288);g.addColorStop(0,'#a22d55');g.addColorStop(.5,'#e58ca5');g.addColorStop(1,'#a22d55');x.fillStyle=g;x.fillRect(0,0,260,288);
+ x.fillStyle='#fff5';x.font='20px serif';x.textAlign='center';for(let j=0;j<6;j++)for(let i=0;i<5;i++)x.fillText('♥',26+i*52+(j%2)*20,30+j*48);
+ x.fillStyle='#fff';x.font='600 17px Poppins,sans-serif';x.fillText('Gosok di sini ✨',130,150);
+ x.globalCompositeOperation='destination-out'}
+foil();document.fonts.load('600 17px Poppins').then(foil);
+function shower(){const e=['🌹','🌸','💐','❤','💖','💕'];for(let i=0;i<60;i++){const f=document.createElement('span');f.className='fall';f.textContent=e[i%6];f.style.left=Math.random()*100+'vw';f.style.fontSize=18+Math.random()*22+'px';f.style.animationDuration=2+Math.random()*2+'s';f.style.animationDelay=Math.random()*1.5+'s';document.body.append(f);setTimeout(()=>f.remove(),6000)}}
+function check(){if(won)return;const d=x.getImageData(0,0,260,288).data;let c=0,n=0;for(let i=3;i<d.length;i+=64){n++;if(!d[i])c++}
+ if(c/n>.55){won=true;scr.classList.add('done');$('#box').classList.add('won');$('#scrmsg').textContent='Yeay, pesannya terbuka! 💖';burst('💖');burst('🌸');shower()}}
+function rub(e){touched=true;const r=scr.getBoundingClientRect();x.beginPath();x.arc((e.clientX-r.left)*260/r.width,(e.clientY-r.top)*288/r.height,26,0,7);x.fill()}
+scr.onpointerdown=e=>{scr.setPointerCapture(e.pointerId);rub(e)};scr.onpointermove=e=>{if(e.buttons){rub(e);check()}};scr.onpointerup=check;
+
+// penutup: tombol "pikir-pikir" mengecil, "mau" membesar
+let big=1;
+$('#no').onclick=()=>{big+=.2;$('#yes').style.fontSize=14*big+'px';$('#no').style.transform=`scale(${1/big})`;if(big>2)$('#no').hidden=true};
+$('#yes').onclick=()=>{$('#end').textContent='Yeay! Selamat Natal 🎄❤';burst('❤');burst('🎄')};
+
+// salju
+const sc=$('#snow'),s=sc.getContext('2d');let fl=[];
+function size(){sc.width=innerWidth;sc.height=innerHeight;fl=Array.from({length:70},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2.5+.5}))}
+function snow(){s.clearRect(0,0,sc.width,sc.height);s.fillStyle='#fff9';fl.forEach(f=>{f.y=(f.y+f.r*.35)%sc.height;s.beginPath();s.arc(f.x+Math.sin(f.y/40)*8,f.y,f.r,0,7);s.fill()});requestAnimationFrame(snow)}
+addEventListener('resize',size);size();snow();go(0);
+</script>
+</body>
+</html>
